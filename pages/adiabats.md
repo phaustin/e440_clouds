@@ -31,6 +31,8 @@ from pathlib import Path
 import pandas as pd
 from metpy.plots import SkewT
 from scipy.integrate import solve_ivp
+from cloudlib.thermo.constants import constants as c
+from cloudlib.thermo.thermfn import find_lv
 ```
 
 ## Calculate dry adiabat
@@ -163,4 +165,148 @@ $$
 
 +++
 
-https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.3899
+## Add liquid water
+
++++
+
+### esat functions
+
++++
+
+$$
+\frac{d e_s}{d T}=\frac{L_v e_s}{R_v T^2}
+$$
+
++++
+
+## esat
+
++++
+
+$$
+\ln \frac{e_s}{6.107}=\frac{l_{v 0}-\left(c_{p v}-c_l\right) T_0}{R_v}\left(\frac{1}{T_0}-\frac{1}{T}\right)+\frac{c_{p v}-c_l}{R_v} \ln \frac{T}{T_0}
+$$
+
++++
+
+$$
+w_s &= \epsilon \frac{e_s}{p} \\
+\frac{d w_s}{d t} &=\epsilon \left [ \frac{1}{p} \frac{d e_s}{d T} \frac{d T}{d t}\ - \frac{e_s}{p^2} \frac{d p}{d t} \right ]
+$$
+
++++
+
+$$
+\frac{d h}{d t}=c_p \frac{d T}{d t}+l_v \frac{d w_s}{d t}-\alpha \frac{d p}{d t} = 0
+$$
+
++++
+
+$$
+\frac{d h}{d t}=\left [ c_p  \right ] \frac{d T}{d t}+ \left [ \frac{\epsilon l_v  }{p} \frac{d e_s}{d T} \frac{d T}{d t} \right ]\ - \left [ \frac{ \epsilon l_v e_s}{p^2} \frac{d p}{d t} \right ]-\alpha \frac{d p}{d t} = 0
+$$
+
++++
+
+$$
+\frac{d T}{d t}  = \frac {\left [ \frac{ \epsilon l_v e_s}{p^2} +  \alpha \right ] \frac{d p}{d t}}{\left [ c_p + \frac{\epsilon l_v  }{p} \frac{d e_s}{d T} \right ] }
+$$
+
++++
+
+## rewrite
+
+```{code-cell} ipython3
+def calc_dT_dt(T, p, alpha, e_s, des_dT, dp_dt):
+    """
+    Temperature tendency (K/s) for saturated (moist adiabatic) ascent or descent.
+
+    T       temperature (K)
+    p       pressure (Pa)
+    alpha   specific volume (m^3/kg)
+    e_s     saturation vapor pressure (Pa)
+    des_dT  slope of e_s with temperature (Pa/K)
+    dp_dt   pressure tendency (Pa/s), negative for ascent
+
+    Latent heat is temperature dependent, from cloudlib.thermo.thermfn.find_lv:
+        lv(T) = lv0 - (cl - cpv) (T - Tc)
+
+    Constants from cloudlib.thermo.constants:
+    c.cpd   specific heat of dry air at constant pressure (J/kg/K)
+    c.eps   R_d/R_v
+    """
+    lv = find_lv(T)
+    numerator = (c.eps * lv * e_s / p**2 + alpha) * dp_dt
+    denominator = c.cpd + (c.eps * lv / p) * des_dT
+    return numerator / denominator
+```
+
+## derivative of $w_s$
+
++++
+
+$$
+w_s=\frac{\varepsilon e_s}{p-e_s}
+$$
+
++++
+
+$$
+\frac{d w_s}{d T}=\left[\frac{\varepsilon}{p-e_s}+\frac{\varepsilon e_s}{\left(p-e_s\right)^2}\right] \frac{d e_s}{d T}
+$$
+
++++
+
+## test
+
+```{code-cell} ipython3
+from cloudlib.thermo import clausius
+
+# compare dws/dT at fixed pressure, 0-30 deg C
+p = 1.e5  # Pa
+T = np.linspace(0., 30., 61) + c.Tc  # K
+
+# 1) centered finite difference of clausius.ws(T)
+dT = 0.01  # K
+dws_dT_fd = (clausius.ws(T + dT, p) - clausius.ws(T - dT, p)) / (2 * dT)
+
+# 2) clausius.dws_dt with dT/dt = 1 K/s and dp/dt = 0 gives dws/dT at constant p
+dws_dT_an = clausius.dws_dt(T, p, dTdt=1.0, dpdt=0.0)
+
+rel_diff = 100 * (dws_dT_an - dws_dT_fd) / dws_dT_fd
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+Tc = T - c.Tc
+ax1.plot(Tc, dws_dT_fd * 1.e3, label="finite difference of ws(T)")
+ax1.plot(Tc, dws_dT_an * 1.e3, "--", label="dws_dt(dTdt=1, dpdt=0)")
+ax1.set(xlabel="T (deg C)", ylabel="dws/dT (g/kg/K)", title=f"p = {p*c.pa2hPa:.0f} hPa")
+ax1.legend()
+ax2.plot(Tc, rel_diff)
+ax2.set(xlabel="T (deg C)", ylabel="percent difference",
+        title="(dws_dt - finite diff) / finite diff")
+ax2.grid(True)
+
+print(f"max percent difference: {rel_diff.max():.2f}% at {Tc[rel_diff.argmax()]:.1f} deg C")
+```
+
+## code this
+
+```{code-cell} ipython3
+def find_derivs_wet_adiabat(the_time,the_vars,wvel,stop_height):
+    """
+    the_vars[0] = T
+    the_vars[1] = p
+    the_vars[2] = z
+    """
+    T, p, z = the_vars[0],the_vars[1],the_vars[2]
+    esat = 
+    cpd = 1004
+    Rd = 287
+    g=9.8
+    rho = p/(Rd*T)
+    vol = 1/rho
+    dz_dt = wvel
+    dp_dt = -rho*g*wvel
+    dT_dt = (vol*dp_dt)/cpd
+    return [dT_dt,dp_dt,dz_dt]
+```

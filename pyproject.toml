@@ -1,5 +1,5 @@
 [project]
-name = "clouds"
+name = "e440"
 description = "e440 thermo nores"
 authors = [
   { name="Philip Austin", email="paustin@eoas.ubc.ca" },
@@ -11,7 +11,7 @@ dependencies = ["mystmd>=1.14.0,<2"]
 channels = ["conda-forge"]
 platforms = ["osx-arm64"]
 authors = ["Phil Austin <paustin@eos.ubc.ca>"]
-name = "clouds"
+name = "e440"
 
 [tool.pixi.dependencies]
 python = ">3.12"
