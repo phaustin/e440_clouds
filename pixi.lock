@@ -96,7 +96,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-myst-2.7.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_server-2.28.1-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupytext-1.19.6-pyhb6928c1_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupytext-1.19.7-pyh0398c0e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh534df25_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lark-1.3.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.3.0-pyhd8ed1ab_0.conda
@@ -1564,9 +1564,9 @@ packages:
   run_exports: {}
   size: 52242
   timestamp: 1789564314961
-- conda: https://conda.anaconda.org/conda-forge/noarch/jupytext-1.19.6-pyhb6928c1_1.conda
-  sha256: 5d5f4c3e0062722e58b266a530cca13267641e056a057b182494b2c9c72ffd22
-  md5: 4b867666de61f0bf0290ff13ba5adaa0
+- conda: https://conda.anaconda.org/conda-forge/noarch/jupytext-1.19.7-pyh0398c0e_0.conda
+  sha256: 9c7d19534771977b09aea28aa4720dc6fdcf0776276f2e9a39b4c9e0ee0ce565
+  md5: d1b94041560f73fba8f01f252b8a7204
   depends:
   - markdown-it-py >=1.0
   - mdit-py-plugins
@@ -1580,8 +1580,8 @@ packages:
   purls:
   - pkg:pypi/jupytext?source=hash-mapping
   run_exports: {}
-  size: 142283
-  timestamp: 1791709464978
+  size: 144690
+  timestamp: 1795337067864
 - conda: https://conda.anaconda.org/conda-forge/noarch/keyring-25.7.0-pyh534df25_0.conda
   sha256: 9def5c6fb3b3b4952a4f6b55a019b5c7065b592682b84710229de5a0b73f6364
   md5: c88f9579d08eb4031159f03640714ce3
