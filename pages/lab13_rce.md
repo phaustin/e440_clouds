@@ -34,12 +34,14 @@ Here we summarize results we generated in the [Lecture on radiative equilibrium]
 :tags: [hide_input]
 
 %matplotlib inline
-import numpy as np
-import matplotlib.pyplot as plt
-import xarray as xr
 from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+import xarray as xr
 from metpy.plots import SkewT
+
 #  This code is used just to create the skew-T plot of global, annual mean air temperature
 
 # Cache the global-mean profile locally so we only hit the NOAA server once.
@@ -57,70 +59,99 @@ if use_cache and tglobal_csv.exists():
     )
     print(f"read Tglobal from {tglobal_csv}")
 else:
-    ncep_url = "http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/ncep.reanalysis.derived/"
-    ncep_air = xr.open_dataset( ncep_url + "pressure/air.mon.1981-2010.ltm.nc",
-        decode_times=xr.coders.CFDatetimeCoder(use_cftime=True))
-    #  Take global, annual average 
+    ncep_url = (
+        "http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/ncep.reanalysis.derived/"
+    )
+    ncep_air = xr.open_dataset(
+        ncep_url + "pressure/air.mon.1981-2010.ltm.nc",
+        decode_times=xr.coders.CFDatetimeCoder(use_cftime=True),
+    )
+    #  Take global, annual average
     coslat = np.cos(np.deg2rad(ncep_air.lat))
-    weight = coslat / coslat.mean(dim='lat')
-    Tglobal = (ncep_air.air * weight).mean(dim=('lat','lon','time'))
+    weight = coslat / coslat.mean(dim="lat")
+    Tglobal = (ncep_air.air * weight).mean(dim=("lat", "lon", "time"))
     pd.DataFrame({"level": Tglobal.level.values, "air": Tglobal.values}).to_csv(
         tglobal_csv, index=False
     )
     print(f"wrote Tglobal to {tglobal_csv}")
+
+
 #  Resuable function to plot the temperature data on a Skew-T chart
 def make_skewT():
     fig = plt.figure(figsize=(9, 9))
     skew = SkewT(fig, rotation=30)
-    skew.plot(Tglobal.level, Tglobal, color='black', linestyle='-', linewidth=2, label='Observations')
+    skew.plot(
+        Tglobal.level,
+        Tglobal,
+        color="black",
+        linestyle="-",
+        linewidth=2,
+        label="Observations",
+    )
     skew.ax.set_ylim(1050, 10)
     skew.ax.set_xlim(-90, 45)
     # Add the relevant special lines
     skew.plot_dry_adiabats(linewidth=0.5)
     skew.plot_moist_adiabats(linewidth=0.5)
-    #skew.plot_mixing_lines()
+    # skew.plot_mixing_lines()
     skew.ax.legend()
-    skew.ax.set_xlabel('Temperature (degC)', fontsize=14)
-    skew.ax.set_ylabel('Pressure (hPa)', fontsize=14)
+    skew.ax.set_xlabel("Temperature (degC)", fontsize=14)
+    skew.ax.set_ylabel("Pressure (hPa)", fontsize=14)
     return skew
+
+
 #  and a function to add extra profiles to this chart
-def add_profile(skew, model, linestyle='-', color=None):
-    line = skew.plot(model.lev, model.Tatm - climlab.constants.tempCtoK,
-             label=model.name, linewidth=2)[0]
-    skew.plot(1000, model.Ts - climlab.constants.tempCtoK, 'o', 
-              markersize=8, color=line.get_color())
+def add_profile(skew, model, linestyle="-", color=None):
+    line = skew.plot(
+        model.lev,
+        model.Tatm - climlab.constants.tempCtoK,
+        label=model.name,
+        linewidth=2,
+    )[0]
+    skew.plot(
+        1000,
+        model.Ts - climlab.constants.tempCtoK,
+        "o",
+        markersize=8,
+        color=line.get_color(),
+    )
     skew.ax.legend()
+
 
 # Get the water vapor data from CESM output
 cesm_data_path = "http://thredds.atmos.albany.edu:8080/thredds/dodsC/CESMA/"
-atm_control = xr.open_dataset(cesm_data_path + "cpl_1850_f19/concatenated/cpl_1850_f19.cam.h0.nc")
+atm_control = xr.open_dataset(
+    cesm_data_path + "cpl_1850_f19/concatenated/cpl_1850_f19.cam.h0.nc"
+)
 # Take global, annual average of the specific humidity
-weight_factor = atm_control.gw / atm_control.gw.mean(dim='lat')
-Qglobal = (atm_control.Q * weight_factor).mean(dim=('lat','lon','time'))
+weight_factor = atm_control.gw / atm_control.gw.mean(dim="lat")
+Qglobal = (atm_control.Q * weight_factor).mean(dim=("lat", "lon", "time"))
 #  Create the single-column model domain
 import climlab
+
 #  Make a model on same vertical domain as the GCM
 mystate = climlab.column_state(lev=Qglobal.lev, water_depth=2.5)
 #  Create the model itself -- radiation only!
-rad = climlab.radiation.RRTMG(name='Radiation (all gases)',  # give our model a name!
-                              state=mystate,   # give our model an initial condition!
-                              specific_humidity=Qglobal.values,  # tell the model how much water vapor there is
-                              albedo = 0.25,  # this the SURFACE shortwave albedo
-                              timestep = climlab.constants.seconds_per_day,  # set the timestep to one day (measured in seconds)
-                             )
+rad = climlab.radiation.RRTMG(
+    name="Radiation (all gases)",  # give our model a name!
+    state=mystate,  # give our model an initial condition!
+    specific_humidity=Qglobal.values,  # tell the model how much water vapor there is
+    albedo=0.25,  # this the SURFACE shortwave albedo
+    timestep=climlab.constants.seconds_per_day,  # set the timestep to one day (measured in seconds)
+)
 
 #  remove ozone
 rad_noO3 = climlab.process_like(rad)
-rad_noO3.absorber_vmr['O3'] *= 0.
-rad_noO3.name = 'no O3'
+rad_noO3.absorber_vmr["O3"] *= 0.0
+rad_noO3.name = "no O3"
 #  remove water vapor
 rad_noH2O = climlab.process_like(rad)
-rad_noH2O.specific_humidity *= 0.
-rad_noH2O.name = 'no H2O'
+rad_noH2O.specific_humidity *= 0.0
+rad_noH2O.name = "no H2O"
 #  remove both
 rad_noO3_noH2O = climlab.process_like(rad_noO3)
-rad_noO3_noH2O.specific_humidity *= 0.
-rad_noO3_noH2O.name = 'no O3, no H2O'
+rad_noO3_noH2O.specific_humidity *= 0.0
+rad_noO3_noH2O.name = "no O3, no H2O"
 #  put all models together in a list
 rad_models = [rad, rad_noO3, rad_noH2O, rad_noO3_noH2O]
 
@@ -128,14 +159,14 @@ rad_models = [rad, rad_noO3, rad_noH2O, rad_noO3_noH2O]
 for model in rad_models:
     for n in range(100):
         model.step_forward()
-    while (np.abs(model.ASR-model.OLR)>0.01):
+    while np.abs(model.ASR - model.OLR) > 0.01:
         model.step_forward()
-        
+
 # Plot all the results
 skew = make_skewT()
 for model in rad_models:
     add_profile(skew, model)
-skew.ax.set_title('Pure radiative equilibrium', fontsize=18);
+skew.ax.set_title("Pure radiative equilibrium", fontsize=18)
 ```
 
 As we have already discussed, none of these profiles really looks anything like the observations in the troposphere. This strongly suggests that **other physical processes** (aside from radiation) are important in determining the observed temperature profile.
@@ -173,20 +204,22 @@ Here is some code to put this model together in `climlab`:
 #  Make a model on same vertical domain as the GCM
 mystate = climlab.column_state(lev=Qglobal.lev, water_depth=2.5)
 #  Build the radiation model -- just like we already did
-rad = climlab.radiation.RRTMG(name='Radiation (net)',
-                              state=mystate, 
-                              specific_humidity=Qglobal.values,
-                              timestep = climlab.constants.seconds_per_day,
-                              albedo = 0.25,  # surface albedo, tuned to give reasonable ASR for reference cloud-free model
-                             )
+rad = climlab.radiation.RRTMG(
+    name="Radiation (net)",
+    state=mystate,
+    specific_humidity=Qglobal.values,
+    timestep=climlab.constants.seconds_per_day,
+    albedo=0.25,  # surface albedo, tuned to give reasonable ASR for reference cloud-free model
+)
 #  Now create the convection model
-conv = climlab.convection.ConvectiveAdjustment(name='Convection',
-                                               state=mystate,
-                                               adj_lapse_rate=6.5, # this is the key parameter! We'll discuss below
-                                               timestep=rad.timestep,  # same timestep!
-                                              )
+conv = climlab.convection.ConvectiveAdjustment(
+    name="Convection",
+    state=mystate,
+    adj_lapse_rate=6.5,  # this is the key parameter! We'll discuss below
+    timestep=rad.timestep,  # same timestep!
+)
 #  Here is where we build the model by coupling together the two components
-rcm = climlab.couple([rad, conv], name='Radiative-Convective Model')
+rcm = climlab.couple([rad, conv], name="Radiative-Convective Model")
 ```
 
 ```{code-cell} ipython3
@@ -215,66 +248,105 @@ To get some insight into the interaction between radiation and convection, it's 
 from IPython.display import HTML
 from matplotlib import animation
 
+
 def get_tendencies(model):
-    '''Pack all the subprocess tendencies into xarray.Datasets
-    and convert to units of K / day'''
+    """Pack all the subprocess tendencies into xarray.Datasets
+    and convert to units of K / day"""
     tendencies_atm = xr.Dataset()
     tendencies_sfc = xr.Dataset()
-    for name, proc, top_proc in climlab.utils.walk.walk_processes(model, topname='Total', topdown=False):
-        tendencies_atm[name] = proc.tendencies['Tatm'].to_xarray()
-        tendencies_sfc[name] = proc.tendencies['Ts'].to_xarray()
+    for name, proc, top_proc in climlab.utils.walk.walk_processes(
+        model, topname="Total", topdown=False
+    ):
+        tendencies_atm[name] = proc.tendencies["Tatm"].to_xarray()
+        tendencies_sfc[name] = proc.tendencies["Ts"].to_xarray()
     for tend in [tendencies_atm, tendencies_sfc]:
         #  convert to K / day
         tend *= climlab.constants.seconds_per_day
     return tendencies_atm, tendencies_sfc
 
+
 def initial_figure(model):
-    fig = plt.figure(figsize=(14,6))
+    fig = plt.figure(figsize=(14, 6))
     lines = []
-    
-    skew = SkewT(fig, subplot=(1,2,1), rotation=30)
+
+    skew = SkewT(fig, subplot=(1, 2, 1), rotation=30)
     #  plot the observations
-    skew.plot(Tglobal.level, Tglobal, color='black', linestyle='-', linewidth=2, label='Observations')    
-    lines.append(skew.plot(model.lev, model.Tatm - climlab.constants.tempCtoK, 
-              linestyle='-', linewidth=2, color='C0', label='RC model (all gases)')[0])
+    skew.plot(
+        Tglobal.level,
+        Tglobal,
+        color="black",
+        linestyle="-",
+        linewidth=2,
+        label="Observations",
+    )
+    lines.append(
+        skew.plot(
+            model.lev,
+            model.Tatm - climlab.constants.tempCtoK,
+            linestyle="-",
+            linewidth=2,
+            color="C0",
+            label="RC model (all gases)",
+        )[0]
+    )
     skew.ax.legend()
     skew.ax.set_ylim(1050, 10)
     skew.ax.set_xlim(-60, 75)
     # Add the relevant special lines
     skew.plot_dry_adiabats(linewidth=0.5)
     skew.plot_moist_adiabats(linewidth=0.5)
-    skew.ax.set_xlabel('Temperature ($^\circ$C)', fontsize=14)
-    skew.ax.set_ylabel('Pressure (hPa)', fontsize=14)
-    lines.append(skew.plot(1000, model.Ts - climlab.constants.tempCtoK, 'o', 
-                  markersize=8, color='C0', )[0])
+    skew.ax.set_xlabel(r"Temperature ($^\circ$C)", fontsize=14)
+    skew.ax.set_ylabel("Pressure (hPa)", fontsize=14)
+    lines.append(
+        skew.plot(
+            1000,
+            model.Ts - climlab.constants.tempCtoK,
+            "o",
+            markersize=8,
+            color="C0",
+        )[0]
+    )
 
-    ax = fig.add_subplot(1,2,2, sharey=skew.ax)
+    ax = fig.add_subplot(1, 2, 2, sharey=skew.ax)
     ax.set_ylim(1050, 10)
-    ax.set_xlim(-8,8)
+    ax.set_xlim(-8, 8)
     ax.grid()
-    ax.set_xlabel('Temperature tendency ($^\circ$C day$^{-1}$)', fontsize=14)
+    ax.set_xlabel(r"Temperature tendency ($^\circ$C day$^{-1}$)", fontsize=14)
 
-    color_cycle=['g','b','r','y','k']
-    #color_cycle=['y', 'r', 'b', 'g', 'k']
+    color_cycle = ["g", "b", "r", "y", "k"]
+    # color_cycle=['y', 'r', 'b', 'g', 'k']
     tendencies_atm, tendencies_sfc = get_tendencies(rcm)
     for i, name in enumerate(tendencies_atm.data_vars):
-        lines.append(ax.plot(tendencies_atm[name], model.lev, label=name, color=color_cycle[i])[0])
+        lines.append(
+            ax.plot(tendencies_atm[name], model.lev, label=name, color=color_cycle[i])[
+                0
+            ]
+        )
     for i, name in enumerate(tendencies_sfc.data_vars):
-        lines.append(ax.plot(tendencies_sfc[name], 1000, 'o', markersize=8, color=color_cycle[i])[0])
-    ax.legend(loc='center right');
-    lines.append(skew.ax.text(-100, 50, 'Day {}'.format(int(model.time['days_elapsed'])), fontsize=12)) 
+        lines.append(
+            ax.plot(
+                tendencies_sfc[name], 1000, "o", markersize=8, color=color_cycle[i]
+            )[0]
+        )
+    ax.legend(loc="center right")
+    lines.append(
+        skew.ax.text(
+            -100, 50, "Day {}".format(int(model.time["days_elapsed"])), fontsize=12
+        )
+    )
     return fig, lines
 
+
 def animate(day, model, lines):
-    lines[0].set_xdata(np.array(model.Tatm)-climlab.constants.tempCtoK)
-    lines[1].set_xdata(np.array(model.Ts)-climlab.constants.tempCtoK)
-    #lines[2].set_xdata(np.array(model.q)*1E3)
+    lines[0].set_xdata(np.array(model.Tatm) - climlab.constants.tempCtoK)
+    lines[1].set_xdata(np.array(model.Ts) - climlab.constants.tempCtoK)
+    # lines[2].set_xdata(np.array(model.q)*1E3)
     tendencies_atm, tendencies_sfc = get_tendencies(model)
     for i, name in enumerate(tendencies_atm.data_vars):
-        lines[2+i].set_xdata(tendencies_atm[name])
+        lines[2 + i].set_xdata(tendencies_atm[name])
     for i, name in enumerate(tendencies_sfc.data_vars):
-        lines[2+5+i].set_xdata(tendencies_sfc[name])
-    lines[-1].set_text('Day {}'.format(int(model.time['days_elapsed'])))
+        lines[2 + 5 + i].set_xdata(tendencies_sfc[name])
+    lines[-1].set_text("Day {}".format(int(model.time["days_elapsed"])))
     # This is kind of a hack, but without it the initial frame doesn't appear
     if day != 0:
         model.step_forward()
@@ -322,7 +394,7 @@ This will represent the effect of a sudden "switching on" of convective processe
 #  Here we take JUST THE RADIATION COMPONENT of the full model and run it out to (near) equilibrium
 #  This is just to get the initial condition for our animation
 for n in range(1000):
-    rcm.subprocess['Radiation (net)'].step_forward()
+    rcm.subprocess["Radiation (net)"].step_forward()
 ```
 
 ```{code-cell} ipython3
@@ -363,34 +435,37 @@ Let's repeat our experiment with removing certain absorbing gases from the model
 #  Make a model on same vertical domain as the GCM
 mystate = climlab.column_state(lev=Qglobal.lev, water_depth=2.5)
 
-rad = climlab.radiation.RRTMG(name='all gases',
-                              state=mystate, 
-                              specific_humidity=Qglobal.values,
-                              timestep = climlab.constants.seconds_per_day,
-                              albedo = 0.25,  # tuned to give reasonable ASR for reference cloud-free model
-                             )
+rad = climlab.radiation.RRTMG(
+    name="all gases",
+    state=mystate,
+    specific_humidity=Qglobal.values,
+    timestep=climlab.constants.seconds_per_day,
+    albedo=0.25,  # tuned to give reasonable ASR for reference cloud-free model
+)
 #  remove ozone
 rad_noO3 = climlab.process_like(rad)
-rad_noO3.absorber_vmr['O3'] *= 0.
-rad_noO3.name = 'no O3'
+rad_noO3.absorber_vmr["O3"] *= 0.0
+rad_noO3.name = "no O3"
 #  remove water vapor
 rad_noH2O = climlab.process_like(rad)
-rad_noH2O.specific_humidity *= 0.
-rad_noH2O.name = 'no H2O'
+rad_noH2O.specific_humidity *= 0.0
+rad_noH2O.name = "no H2O"
 #  remove both
 rad_noO3_noH2O = climlab.process_like(rad_noO3)
-rad_noO3_noH2O.specific_humidity *= 0.
-rad_noO3_noH2O.name = 'no O3, no H2O'
+rad_noO3_noH2O.specific_humidity *= 0.0
+rad_noO3_noH2O.name = "no O3, no H2O"
 #  put all models together in a list
 rad_models = [rad, rad_noO3, rad_noH2O, rad_noO3_noH2O]
 
 rc_models = []
 for r in rad_models:
     newrad = climlab.process_like(r)
-    conv = climlab.convection.ConvectiveAdjustment(name='Convective Adjustment',
-                                               state=newrad.state,
-                                               adj_lapse_rate=6.5,  # the key parameter in the convection model!
-                                               timestep=newrad.timestep,)
+    conv = climlab.convection.ConvectiveAdjustment(
+        name="Convective Adjustment",
+        state=newrad.state,
+        adj_lapse_rate=6.5,  # the key parameter in the convection model!
+        timestep=newrad.timestep,
+    )
     rc = newrad + conv
     rc.name = newrad.name
     rc_models.append(rc)
@@ -398,13 +473,13 @@ for r in rad_models:
 for model in rad_models:
     for n in range(100):
         model.step_forward()
-    while (np.abs(model.ASR-model.OLR)>0.01):
-        model.step_forward()    
-    
+    while np.abs(model.ASR - model.OLR) > 0.01:
+        model.step_forward()
+
 for model in rc_models:
     for n in range(100):
         model.step_forward()
-    while (np.abs(model.ASR-model.OLR)>0.01):
+    while np.abs(model.ASR - model.OLR) > 0.01:
         model.step_forward()
 ```
 
@@ -414,7 +489,7 @@ for model in rc_models:
 skew = make_skewT()
 for model in rad_models:
     add_profile(skew, model)
-skew.ax.set_title('Pure radiative equilibrium', fontsize=18);
+skew.ax.set_title("Pure radiative equilibrium", fontsize=18)
 ```
 
 ```{code-cell} ipython3
@@ -423,7 +498,7 @@ skew.ax.set_title('Pure radiative equilibrium', fontsize=18);
 skew2 = make_skewT()
 for model in rc_models:
     add_profile(skew2, model)
-skew2.ax.set_title('Radiative-convective equilibrium', fontsize=18);
+skew2.ax.set_title("Radiative-convective equilibrium", fontsize=18)
 ```
 
 Lots to discuss here.

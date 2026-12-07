@@ -1,0 +1,32 @@
+repos:
+  # plain python files
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        types_or: [python, pyi]
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  # code cells in MyST markdown notebooks: jupytext hands each notebook to
+  # ruff as an .ipynb, so ruff's notebook mode (cell-aware import sorting,
+  # IPython magics, display expressions) applies
+  - repo: https://github.com/mwouts/jupytext
+    rev: v1.19.6
+    hooks:
+      - id: jupytext
+        name: ruff fix + format (myst notebooks)
+        files: ^pages/.*\.md$
+        args:
+          - --pipe-fmt=ipynb
+          - --pipe=ruff check --fix-only --stdin-filename nb.ipynb -
+          - --pipe=ruff format --stdin-filename nb.ipynb -
+        additional_dependencies: [ruff==0.17.6]
+      - id: jupytext
+        name: ruff check (myst notebooks)
+        files: ^pages/.*\.md$
+        args:
+          - --pipe-fmt=ipynb
+          - --check=ruff check --output-format concise --stdin-filename nb.ipynb -
+        additional_dependencies: [ruff==0.17.6]
