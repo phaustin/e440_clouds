@@ -15,7 +15,7 @@ kernelspec:
 (worksheet13_odeint_solution)=
 # Worksheet 13 odeint practice solution
 
-Simple integration practice for assignment 8, using odeint as in
+Simple integration practice for assignment 8, using odeint as in 
 {ref}`worksheet11_dropgrow_solution`
 
 Download [worksheet13_odeint_solution.ipynb](https://drive.google.com/file/d/117_2UQkpuicJNWLmGASIiuHT2TGXTRd9/view?usp=sharing)
@@ -25,10 +25,8 @@ Download [worksheet13_odeint_solution.ipynb](https://drive.google.com/file/d/117
 Problem: integrate the following system of odes:
 
 $$
-\begin{aligned}
 \frac{dx}{dt} &= y \\
 \frac{dy}{dt} &= -x
-\end{aligned}
 $$
 with intial conditions [x, y] = [0, 1]
 
@@ -57,7 +55,7 @@ df_output["time"] = the_time
 fig, ax = plt.subplots(1, 1)
 ax.plot("time", "xvar", data=df_output)
 ax.plot("time", "yvar", data=df_output)
-ax.legend()
+ax.legend();
 ```
 
 ## Repeat using [solve_ivp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)
@@ -116,7 +114,7 @@ df_output["time"] = the_times
 ig, ax = plt.subplots(1, 1)
 ax.plot("time", "xvar", data=df_output)
 ax.plot("time", "yvar", data=df_output)
-ax.legend()
+ax.legend();
 ```
 
 ```{code-cell} ipython3
