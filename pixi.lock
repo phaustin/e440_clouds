@@ -4949,6 +4949,10 @@ packages:
   - numpy
   - psutil
   - pyyaml
+  - myst-parser>=3.0,<4 ; extra == 'docs'
+  - sphinx-click>=6,<7 ; extra == 'docs'
+  - sphinx-rtd-theme ; extra == 'docs'
+  - sphinx>=7.4,<8 ; extra == 'docs'
   - marker-pdf ; extra == 'marker'
   - pymupdf4llm ; extra == 'pdf'
   requires_python: '>=3.10'
