@@ -1,6 +1,7 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
+  id: C5C4899F-7F1D-4368-A91D-B99A6E3A1B72
   title: Cloud modeling
   description: E440 cloud modeling notes
   authors:
@@ -28,8 +29,7 @@ project:
 site:
   template: book-theme
   options:
-    folders: true
-    style: css/custom.css
-    logo_text: UBC EOAS 440
+    folders: true   # keep v1 URL layout, e.g. courseware/week3/lab5_climlab-intro
+    logo_text: EOSC 440 2026   # replaces "Made with MyST" in the top bar
   parts:
-    primary_sidebar_footer: parts/sidebar.md
+    primary_sidebar_footer: EOSC 440 2026   # replaces "Made with MyST" at the bottom of the sidebar

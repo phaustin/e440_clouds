@@ -17,11 +17,11 @@ kernelspec:
 
 ```{code-cell} ipython3
 import json
-from collections import namedtuple
-from pathlib import Path
+from types import SimpleNamespace
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pooch
 from cloudlib.thermo.constants import constants as c
 from scipy import optimize
 ```
@@ -54,11 +54,14 @@ $$
 
 +++
 
-Download this [aerosol_file](https://drive.google.com/file/d/1BFG11eITRO_6qLblE_U1g457RC5JYvde/view?usp=sharing) into the same folder as  your notebook
+The cell below uses pooch to download the [aerosol file](https://dashboard.eoas.ubc.ca/e440/data/ammonium_sulphate.json) and cache it locally
 
 ```{code-cell} ipython3
 # load the properties of ammonium sulphate from JSON file
-filename = Path("ammonium_sulphate.json")
+filename = pooch.retrieve(
+    url="https://dashboard.eoas.ubc.ca/e440/data/ammonium_sulphate.json",
+    known_hash="sha256:66a9af03c01507be0e6e59f6314bd3b6c2b79cc507e93b61dd97a7fe3329301d",
+)
 with open(filename) as infile:
     ammonium_sulphate = json.load(infile)
 ammonium_sulphate
@@ -66,45 +69,12 @@ ammonium_sulphate
 
 ### Making dictionaries more convenient
 
-The function below creates new claases of [named tuples](https://realpython.com/python-namedtuple/), which are more
-convenient to use in equations than dictionaries because instead of typing `a['Sigma']` you can type `a.Sigma`. Once you've defined the namedtuple class, you pass it a dictionary and
-it will generate a named tuple with attributes matching the dictionary keys.  My `make_tuple` wrapper combines the namedtuple creation and the instance definition so you can turn a dictionary into a named tuple in one step.
+A [SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) is more
+convenient to use in equations than a dictionary because instead of typing `a['Sigma']` you can type `a.Sigma`.
+Passing the dictionary with `**` turns each key into an attribute with the matching value.
 
 ```{code-cell} ipython3
-def make_tuple(in_dict: dict, tupname="values"):
-    """
-    make a named tuple from a dictionary
-
-    Parameters
-    ----------
-
-    in_dict: dictionary
-         Any python object with key/value pairs
-
-    tupname: string
-         optional name for the new namedtuple type
-
-    Returns
-    -------
-
-    the_tup: namedtuple
-          named tuple with keys as attributes
-    """
-    #
-    # create the class/type tup_class
-    #
-    tup_class = namedtuple(tupname, in_dict.keys())
-    #
-    # create an instance of the class with in_dict values
-    #
-    the_tup = tup_class(**in_dict)
-    return the_tup
-```
-
-#### The namedtuple version
-
-```{code-cell} ipython3
-ammonium_sulphate = make_tuple(ammonium_sulphate)
+ammonium_sulphate = SimpleNamespace(**ammonium_sulphate)
 ammonium_sulphate
 ```
 
@@ -118,7 +88,7 @@ def find_S(r, aerosol, Temp):
     Parameters
     ----------
     r: radius (m)
-    aerosol: named tuple with attibutes: Sigma (N/m^2), vanHoff (int), Mw (kg/kmol), Ms (kg/kmol), mass (kg)
+    aerosol: SimpleNamespace with attributes: Sigma (N/m^2), vanHoff (int), Mw (kg/kmol), Ms (kg/kmol), mass (kg)
     Temp: temperature (K)
 
     Returns
@@ -195,7 +165,7 @@ def find_terms(r, aerosol, Temp):
     Parameters
     ----------
     r: radius (m)
-    aerosol: named tuple with attibutes: Sigma (N/m^2), vanHoff (int), Mw (kg/kmol), Ms (kg/kmol), mass (kg)
+    aerosol: SimpleNamespace with attributes: Sigma (N/m^2), vanHoff (int), Mw (kg/kmol), Ms (kg/kmol), mass (kg)
     Temp: temperature (K)
 
     Returns

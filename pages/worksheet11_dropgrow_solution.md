@@ -26,6 +26,8 @@ Download link:  [worksheet11_dropgrow_solution.ipynb](https://drive.google.com/f
     [tinvert_thetae](https://phaustin.github.io/cloudlib/full_listing.html#cloudlib.thermo.thermfn.tinvert_thetae)
 
 ```{code-cell} ipython3
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 from cloudlib.dropgrow.aerolib import create_koehler, lognormal
@@ -33,7 +35,7 @@ from cloudlib.dropgrow.drop_grow import find_diff
 from cloudlib.thermo.constants import constants as c
 from cloudlib.thermo.rootfinder import find_interval, fzero
 from cloudlib.thermo.thermfn import find_esat
-from gen_utils.utils.helper_funs import find_centers, make_tuple
+from gen_utils.utils.helper_funs import find_centers
 from matplotlib import pyplot as plt
 from scipy.integrate import odeint
 ```
@@ -58,7 +60,6 @@ plt.plot(times, wvel_out);
 
 Move functions from - {ref}`assign6_koehler_solution` into the cloudlib library
 
-- gen_utils.utils.helper_funs.make_tuple
 - gen_utils.utils.helper_funs.find_centers
 - cloudlib.dropgrow.aerolib.lognormal
 - cloudlib.dropgrow.aerolib.create_koehler
@@ -82,8 +83,8 @@ def rlcalc(var_vec, cloud_tup):
 
     var_vec: vector(float)
            vector of values to be integrated
-    cloud_top: namedtuple
-           tuple of necessary coefficients
+    cloud_tup: SimpleNamespace
+           namespace of necessary coefficients
     """
     wl = cloud_tup.ndist * (var_vec[:-3] ** 3.0)
     wl = np.sum(wl)
@@ -95,7 +96,7 @@ def rlcalc(var_vec, cloud_tup):
 def Scalc(var_vec, cloud_tup):
     """
     calculate the environmental saturation using conservation
-    of total water mixing ratio cloud_top.rt and the current
+    of total water mixing ratio cloud_tup.rt and the current
     value of the liquid water mixing ratio rl
 
     That is diagnosing the vapor mixing ratio as the difference
@@ -110,8 +111,8 @@ def Scalc(var_vec, cloud_tup):
     var_vec: vector(float)
         vector of values to be integrated
 
-    cloud_top: namedtuple
-           tuple of necessary coefficients
+    cloud_tup: SimpleNamespace
+           namespace of necessary coefficients
 
     Returns
     -------
@@ -145,8 +146,8 @@ def rlderiv(var_vec, deriv_vec, cloud_tup, nvars=3):
     deriv_vec: vector(float)
          derivatives of each of var_vec members
 
-    cloud_tup: namedtuple
-           tuple of input coefficients
+    cloud_tup: SimpleNamespace
+           namespace of input coefficients
 
     nvars:  int
         number of bulk thermodynamic variables (i.e. number of variables
@@ -188,8 +189,8 @@ def find_derivs(var_vec, the_time, cloud_tup):
     the_time: float
        timestep
 
-    cloud_tup: namedtuple
-           tuple of necessary coefficients
+    cloud_tup: SimpleNamespace
+           namespace of necessary coefficients
 
 
     Returns
@@ -276,9 +277,9 @@ initial_conditions = {
 
 integration = {"tstart": 0, "tend": 200, "dt": 1}
 
-aero = make_tuple(aerosol_specs)
-parcel = make_tuple(initial_conditions)
-integration = make_tuple(integration)
+aero = SimpleNamespace(**aerosol_specs)
+parcel = SimpleNamespace(**initial_conditions)
+integration = SimpleNamespace(**integration)
 koehler_fun = create_koehler(aero, parcel)
 ```
 
@@ -370,7 +371,7 @@ for mass in center_mass:
     print(f"equlibrium radius at S={S_target} is {equil_rad * 1.0e6:5.3f} microns\n")
 ```
 
-### now add the intial conditions to the cloud_vars dictionary and make it a namedtuple
+### now add the intial conditions to the cloud_vars dictionary and make it a SimpleNamespace
 
 the vector var_vec holds 30 droplet radii plus three extra variables at the
 end of the vector: the temperature, pressure and height.
@@ -391,7 +392,7 @@ var_vec[-3] = parcel.Tinit
 var_vec[-2] = parcel.Pinit
 var_vec[-1] = parcel.Zinit
 
-cloud_tup = make_tuple(cloud_vars)
+cloud_tup = SimpleNamespace(**cloud_vars)
 # calculate the total water (kg/kg)
 wl = rlcalc(var_vec, cloud_tup)
 e = parcel.Sinit * find_esat(parcel.Tinit)
@@ -402,7 +403,7 @@ cloud_vars["wvel"] = parcel.wvel
 #
 # pass this to the find_derivs function
 #
-cloud_tup = make_tuple(cloud_vars)
+cloud_tup = SimpleNamespace(**cloud_vars)
 ```
 
 ### use odeint to integrate the variable in var_vec from tinit to tfin with outputs every dt seconds
