@@ -13,6 +13,13 @@ the section headed `;; ---- MyST markdown + math ----`.
   :ensure t
   :mode ("\\.md\\'" . markdown-mode)
   :init (setq-default markdown-enable-math t)
+  ;; Bind here, not in math-preview's block: there use-package waits for
+  ;; math-preview to load before binding, which never happens.
+  :bind (:map markdown-mode-map
+         ("C-c m p" . math-preview-at-point)
+         ("C-c m a" . math-preview-all)
+         ("C-c m c" . math-preview-clear-all)
+         ("C-c m e" . edit-indirect-region))
   :config
   ;; C-c ' inside ```{code-cell} / ```{math} fences
   (add-to-list 'markdown-code-lang-modes '("{code-cell}" . python-mode))
@@ -34,11 +41,7 @@ the section headed `;; ---- MyST markdown + math ----`.
 
 (use-package math-preview       ; needs the npm helper, see section 2
   :ensure t
-  :bind (:map markdown-mode-map
-         ("C-c m p" . math-preview-at-point)
-         ("C-c m a" . math-preview-all)
-         ("C-c m c" . math-preview-clear-all)
-         ("C-c m e" . edit-indirect-region)))
+  :commands (math-preview-at-point math-preview-all math-preview-clear-all))
 ```
 
 `cdlatex`, `edit-indirect` and `math-preview` are also listed in

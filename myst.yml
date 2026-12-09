@@ -18,7 +18,7 @@ project:
   toc:
   - file: pages/index.md
     title: test title
-  - file: pages/adiabat.md
+  - file: pages/adiabats.md
     children:
     - file: pages/internal_energy_notes.md
       title: intro thermodynamics

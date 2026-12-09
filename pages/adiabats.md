@@ -15,15 +15,14 @@ kernelspec:
 +++ {"slideshow": {"slide_type": "slide"}}
 
 (nb:radeq)=
-# Dry adiabat
+# Thermodynamics
 
-This notebook is part of [The Climate Laboratory](https://brian-rose.github.io/ClimateLaboratoryBook) by [Brian E. J. Rose](http://www.atmos.albany.edu/facstaff/brose/index.html), University at Albany.
+## Definitions
+
+## conservation of energy
 
 ```{code-cell} ipython3
 :tags: [hide_input]
-
-#  This code is used just to create the skew-T plot of global, annual mean air temperature
-%matplotlib inline
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -191,10 +190,10 @@ $$
 
 +++
 
-$$
+\begin{align*}
 w_s &= \epsilon \frac{e_s}{p} \\
 \frac{d w_s}{d t} &=\epsilon \left [ \frac{1}{p} \frac{d e_s}{d T} \frac{d T}{d t}\ - \frac{e_s}{p^2} \frac{d p}{d t} \right ]
-$$
+\end{align*}
 
 ```{code-cell} ipython3
 from cloudlib.thermo import clausius

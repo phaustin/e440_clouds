@@ -19,22 +19,21 @@ kernelspec:
 
 Adrian Thompkins (eq. 1.9) writes the first law as:
 
-```{math}
-:label: eq-firstwh
-du = \dbar q - \dbar w
-```
+$$
+du = d q - d w
+$$
 
 (although the bar notation isn't used by AT, it's more informative, since
-the $\dbar$ symbol indicates that only the variable $u$ can actually have
+the $d$ symbol indicates that only the variable $u$ can actually have
 a differential. To understand why, it helps to think of the internal energy,
 which is a state variable (i.e. and instantaneous function of the system) as
 a *noun* and *heating* and *working* as *verbs*.
 You can't take derivative of heating and working because they are processes,
 not variables. You can, however, ask how much energy heating and working
 contribute to the system over a very short time interval, and write
-that contributions as $\dbar q = q_t dt$ and $\dbar w = w_t dt$, where
+that contributions as $d q = q_t dt$ and $d w = w_t dt$, where
 $q_t$ and $w_t$ are the *heating* and *working* rates, with
-units of $\un{J\,kg^{-1} s^{-1}}$.
+units of $J\,kg^{-1} s^{-1}$.
 
 When in doubt, you can do any thermodynamic derivation in terms of
 derivative instead of differentials, and write:
@@ -61,19 +60,19 @@ Some definitions
 > *$q_t$ is the rate of change of internal energy of the system as a consequence of
 > a temperature difference between it and its surroundings*
 
-and $w_t\ (\un{J\,kg\,s^{-1}})$ is the *working rate*:
+and $w_t\ (J\,kg\,s^{-1})$ is the *working rate*:
 
 > *rate of change of internal energy of the system as a consequence of
 > of a force exerted through a distance (positive if work done by the system*
 
-and in another text, ($Q\ (\un{J})$) similarly is defined as:
+and in another text, ($Q\ (J)$) similarly is defined as:
 
 > *... any spontaneous flow of energy from one object to another caused by a difference
 > in temperature between objects*
 
 Again note the use of flow -- this is a process, not a quantity.
 
-and work is also defined as a process or flow ($W\, (\un{J})$):
+and work is also defined as a process or flow ($W\, (J)$):
 
 > *... any other transfer of energy into or out of the system.
 > You do work on a system whenever you push on a piston, stir a cup
@@ -98,12 +97,12 @@ a monotomic or diatomic ideal gas has kinetic energy:
 
 ```{math}
 :label: eq-Umono
-u_{monotomic}\ (\un{J\,kg^{-1}}) = \#\ \text{of molecules/kg} \times \left\langle KE \right\rangle
+u_{monotomic}\ (J\,kg^{-1}) = \#\ \text{of molecules/kg} \times \left\langle KE \right\rangle
 = \frac{N_A}{M_d} 3 \frac{k T}{2}
 ```
 
 where $M_d$ is the mean molecular weight of air as before, and we have
-divided by $M_d$ to get the *specific internal energy, $u$ $\un{J\,kg^{-1}}$*.
+divided by $M_d$ to get the *specific internal energy, $u$ $J\,kg^{-1}$*.
 
 A diatomic gas has additional vibrational and
 rotational energy. There are two rotational degrees of freedom
@@ -125,17 +124,17 @@ $N_2$ $O_2$ gas mixture in thermodynamic equilibrium is
 
 ```{math}
 :label: eq-Udiam
-u_{diatomic}\ (\un{J\,kg^{-1}}) = \frac{N_A}{M_d} 5 \frac{k T}{2} = c_v T
+u_{diatomic}\ (J\,kg^{-1}) = \frac{N_A}{M_d} 5 \frac{k T}{2} = c_v T
 ```
 
 Plugging in
-$N_A k = R^* = 8314\ \un{J\,kg^{-1}\,K^{-1}}$, and $M_d = 28.97\ \un{kg\,kmol^{-1}}$ I get
-$c_v = 717\ \un{J\,kg^{-1}\,K^{-1}}$, which agrees with the usual tabulated value.
+$N_A k = R^* = 8314\ J\,kg^{-1}\,K^{-1}$, and $M_d = 28.97\ kg\,kmol^{-1}$ I get
+$c_v = 717\ J\,kg^{-1}\,K^{-1}$, which agrees with the usual tabulated value.
 Also, take a look a this this link (scroll down to
 [(Figure 4)](http://en.wikipedia.org/wiki/Equipartition_theorem)).
 
-For dry air at 300 K I get $U = 717 \times 300 = 2.15 \times 10^5\ \un{J\,kg^{-1}}$. This is about
-the same energy possessed by a 1 kg weight moving at $656\ \un{km\,hr^{-1}}$.
+For dry air at 300 K I get $U = 717 \times 300 = 2.15 \times 10^5\ J\,kg^{-1}$. This is about
+the same energy possessed by a 1 kg weight moving at $656\ km\,hr^{-1}$.
 
 (sec-first-pass)=
 ### First pass: deriving $c_v$ using differentials
@@ -205,7 +204,7 @@ It's not often that we get to work with constant volume situations in
 the atmosphere so $u$ is not conserved even when $q = 0$. Also the
 specific volume $v$ is comparatively hard to measure.
 More useful than the internal energy in atmospheric thermodynamics is
-the *specific enthalpy*, $h\ (\un{J\,kg^{-1}})$, defined as:
+the *specific enthalpy*, $h\ (J\,kg^{-1})$, defined as:
 
 ```{math}
 :label: eq-enthalpy
@@ -293,7 +292,7 @@ confusing combinations state variables and processes like this one in Thompkins 
 c_p = \left( \frac{\partial q}{\partial T} \right)_P
 ```
 
-which tend to make mathematicians queasy, given what we've already said about $\dbar q$ not being a perfect differential.
+which tend to make mathematicians queasy, given what we've already said about $d q$ not being a perfect differential.
 
 (sec-gibbs-phase-rule)=
 ### Gibbs phase rule
@@ -336,7 +335,7 @@ which implies
 d(pv) = R_d dT
 ```
 
-Where $R_d = 287\ \un{J\,K^{-1}\,kg^{-1}}$ as before.
+Where $R_d = 287\ J\,K^{-1}\,kg^{-1}$ as before.
 
 This means:
 
@@ -357,7 +356,7 @@ c_p = (c_v + R_d)
 ```
 
 Can you explain physically why $c_p > c_v$? For dry air, $c_p = 1004\
-\un{J\,kg^{-1}\,K^{-1}}$, while $c_v = 717\ \un{J\,kg^{-1}\,K^{-1}}$.
+J\,kg^{-1}\,K^{-1}$, while $c_v = 717\ J\,kg^{-1}\,K^{-1}$.
 
 Note that I only need two independent coordinates (e.g. $T$ and $p$)
 to specify this single-phase system as long as mass is conserved.
@@ -423,7 +422,7 @@ We can also take {eq}`eq-cons` apart to get an equation for the
 :label: eq-drylapse
 \begin{aligned}
 c_p \frac{dT}{dz} &= -g \\
-\frac{dT}{dz} &= \Gamma_d = -\frac{g}{c_p} \approx -9.8\ \un{K\,km^{-1}}
+\frac{dT}{dz} &= \Gamma_d = -\frac{g}{c_p} \approx -9.8\ K\,km^{-1}
 \end{aligned}
 ```
 
