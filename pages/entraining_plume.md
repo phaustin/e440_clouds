@@ -31,6 +31,7 @@ import os
 from functools import partial
 
 import matplotlib.pyplot as plt
+import metpy.calc as mpcalc
 import numpy as np
 import pandas as pd
 import xarray as xr
@@ -38,6 +39,8 @@ from cloudlib.skewT.nudge import nudge
 from cloudlib.soundings.wyominglib import read_soundings, write_soundings
 from cloudlib.thermo.constants import constants as c
 from cloudlib.thermo.thermfn import find_rsat, find_thetaep, find_Tmoist
+from metpy.plots import SkewT
+from metpy.units import units
 from scipy.integrate import RK45
 from scipy.interpolate import interp1d
 ```
@@ -372,12 +375,10 @@ the_ds["cloud_height"] = the_ds["cloud_height"].assign_attrs(units="m")
 the_ds["wvel"] = the_ds["wvel"].assign_attrs(units="m/s")
 the_ds["thetae_cloud"] = the_ds["thetae_cloud"].assign_attrs(units="K")
 the_ds["rt_cloud"] = the_ds["rt_cloud"].assign_attrs(units="kg/kg")
-tephigram_skew = 35
 the_ds.attrs = {
     "history": " written by entraining_plume.ipynb",
     "entrainment_rate": entrain_rate,
     "entrainment_units": "s^{-1}",
-    "tephigram_skew": tephigram_skew,
     "sounding_dir": str(sounding_dir),
     "sounding_time": the_time,
     "station": station,
@@ -427,29 +428,74 @@ the_ds.to_netcdf(output_filename)
 print(f"write netcdf file {output_filename.absolute()!s}")
 ```
 
-## Plot the result on a tephigram
+## Plot the result on a skew-T diagram
+
+Use [metpy.plots.SkewT](https://unidata.github.io/MetPy/latest/api/generated/metpy.plots.SkewT.html), which takes temperatures in degC and pressures in hPa and does the skewing itself.  The background lines are dry adiabats (blue, labelled with $\theta$ in K), moist adiabats (red, labelled with $\theta_e$ in K) and saturation mixing ratio (green).
 
 ```{code-cell} ipython3
-from cloudlib.skewT.fullskew import find_corners, makeSkewWet
-from cloudlib.thermo.thermfn import convertTempToSkew
+def label_line(ax, temp, press, value, color):
+    """label a background line with its value at temp (degC), press (hPa)"""
+    ax.text(
+        temp,
+        press,
+        f"{value:.0f}",
+        color=color,
+        fontsize=9,
+        ha="center",
+        va="center",
+        clip_on=True,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5},
+    )
+```
 
+```{code-cell} ipython3
 pa2hPa = 0.01
 
-fig, ax = plt.subplots(1, 1, figsize=(10, 10))
-corners = [0, 35]
-ax, skew = makeSkewWet(ax, corners=corners, skew=tephigram_skew)
-xcorners = find_corners(corners, skew=skew)
-ax.set(xlim=xcorners, ylim=[1000, 200])
-ax.set_title("entrainment example")
-
-xcoord_envtemp = convertTempToSkew(sounding["temp"], sounding["pres"], tephigram_skew)
-xcoord_envdew = convertTempToSkew(sounding["dwpt"], sounding["pres"], tephigram_skew)
-xcoord_cloud = convertTempToSkew(
-    cloud_temp - c.Tc, the_ds["press"] * pa2hPa, tephigram_skew
+fig = plt.figure(figsize=(10, 10))
+skew = SkewT(fig, rotation=45)
+skew.ax.set(xlim=[0, 35], ylim=[1000, 200])
+#
+# dry adiabats: metpy specifies these by their temperature at 1000 hPa, i.e. theta
+# the labels run diagonally up the plot
+#
+pvals = np.linspace(1000, 200, 100) * units.hPa
+theta_vals = np.arange(280, 400, 10)
+skew.plot_dry_adiabats(
+    t0=theta_vals * units.K, pressure=pvals, colors="b", linewidths=0.8
 )
-ax.plot(xcoord_envtemp, sounding["pres"], "g-", linewidth=3)
-ax.plot(xcoord_envdew, sounding["pres"], "b-", linewidth=3)
-ax.plot(xcoord_cloud, the_ds["press"] * pa2hPa, "k-", linewidth=3)
+for theta, press in zip(theta_vals, np.geomspace(920, 225, len(theta_vals))):
+    temp = mpcalc.temperature_from_potential_temperature(
+        press * units.hPa, theta * units.K
+    )
+    label_line(skew.ax, temp.m_as("degC"), press, theta, "b")
+#
+# moist adiabats: use find_Tmoist instead of skew.plot_moist_adiabats, so that
+# the lines have constant thetae, using the same thetae as the cloud parcel
+#
+for thetae in np.arange(290, 400, 10):
+    temps = np.array([find_Tmoist(thetae, press * 100.0) for press in pvals.m])
+    skew.plot(pvals, temps - c.Tc, "r--", linewidth=0.8, alpha=0.5)
+    label_line(skew.ax, find_Tmoist(thetae, 870.0e2) - c.Tc, 870.0, thetae, "r")
+#
+# saturation mixing ratio
+#
+rsat_vals = np.array([0.1, 0.25, 0.5, 1, 2, 3, *range(4, 28, 2)]) * units("g/kg")
+skew.plot_mixing_lines(
+    mixing_ratio=rsat_vals, pressure=pvals, colors="g", linewidths=0.5
+)
+#
+# environment and cloud soundings, drawn on top of the labels
+#
+line_opts = {"linewidth": 3, "zorder": 4}
+skew.plot(sounding["pres"], sounding["temp"], "g-", label="env temp", **line_opts)
+skew.plot(sounding["pres"], sounding["dwpt"], "b-", label="env dewpoint", **line_opts)
+skew.plot(
+    the_ds["press"] * pa2hPa, cloud_temp - c.Tc, "k-", label="cloud temp", **line_opts
+)
+skew.ax.set(
+    title="entrainment example", xlabel="temperature (degC)", ylabel="pressure (hPa)"
+)
+skew.ax.legend(loc="center right", bbox_to_anchor=(1, 0.38));
 ```
 
 ```{code-cell} ipython3
