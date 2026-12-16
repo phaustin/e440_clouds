@@ -1,0 +1,37 @@
+---
+title: PHYS 203 lecture readings
+description: Lecture topics and textbook readings for PHYS 203 (Thermal Physics I), January–April 2024.
+---
+
+Lecture dates, topics and readings from the [PHYS 203 course content page](https://plotkinlab.phas.ubc.ca/phys-203/) (Plotkin Lab, 2023W, January–April 2024). Section, page, figure and equation numbers refer to the course textbook, Daniel V. Schroeder, *Thermal Physics*.
+
+The topics leave out the lecture slides, recordings and worksheets listed on the course page, most of which are on Canvas. Longer reading notes are shortened. There were no lectures during the midterm break, February 19–23.
+
+| Date | Topics | Textbook readings |
+|---|---|---|
+| **Lecture 1**, Tue Jan 9 | What is thermal physics?; binomial coefficient distribution; probability distribution of a large number of independent random variables: the central limit theorem | 2.1 |
+| **Lecture 2**, Thu Jan 11 | Interactions: atoms moving between containers, energy moving between atoms | 2.3 for a review of the concepts, or 2.2 and 2.3 for more detail (the book uses a different example, the Einstein solid) |
+| **Lecture 3**, Tue Jan 16 | Thermal equilibrium; thermodynamic limit; macrostates, microstates, multiplicity | 2.1–2.3, mostly for definitions |
+| **Lecture 4**, Thu Jan 18 | Temperature and beta; probabilities and the Boltzmann factor; partition function; average energy; microscopic model of pressure | 6.1; 6.2 (p 229–230 only) |
+| **Lecture 5**, Tue Jan 23 | Ideal gas law (derivation); thermodynamics and functions of state; functional definition of temperature and a gas thermometer; equipartition theorem | 1.1, 1.2, 6.3; 1.3, 1.4, 1.5 (up to p 22). The lecture derives the ideal gas law using eq. 6.40, while the book assumes it on p 12 |
+| **Lecture 6**, Thu Jan 25 | More on the equipartition theorem; work; ideal gas heat and work | 1.4, 1.5, 1.6 |
+| **Lecture 7**, Tue Jan 30 | Heat capacity: first look, ideal gas only; work for an adiabatic curve; how a car engine works | 4.1 (up to and including eq. 4.1, plus Figs. 4.1–4.3) |
+| **Lecture 8**, Thu Feb 1 | Heat engines basic concept: efficiency; adiabatic transformations; the Otto cycle; heat capacities (in general) and latent heat; Carnot cycle with ideal gas | 4.3 (internal combustion engines only) |
+| **Lecture 9**, Tue Feb 6 | Intensive vs extensive quantities; review of microstates, macrostates, the fundamental assumption of statistical mechanics, the law of increase of multiplicity, the thermodynamic limit, beta and temperature; entropy and the second law of thermodynamics; entropy and missing information | 2.3; 2.4 (p 60 only); 2.6 (up to p 77); 3.1; 3.2 (the macroscopic view of entropy only); p 163–164 (extensive and intensive quantities) |
+| **Lecture 10**, Thu Feb 8 | Connection between entropy and heat capacities; reversible and irreversible processes; pressure as a derivative of internal energy; the (fundamental) thermodynamic identity | 3.4; 2.6 (reversible and irreversible processes) |
+| **Lecture 11**, Tue Feb 13 | Entropy of the ideal gas; the Sackur-Tetrode equation; entropy of mixing, identical particles | 2.6 (entropy of an ideal gas); 2.4 (p 60–62); Fig. 2.10 and the second sentence underneath; 2.6 (entropy of mixing); 2.5 |
+| **Lecture 12**, Thu Feb 15 | Entropy of mixing, identical particles (continued); Stirling's approximation; multiplicity of the ideal gas; the paramagnet in the microcanonical ensemble; Einstein solid | 2.6 (entropy of mixing); 2.1; 3.3; 2.2 |
+| **{span #phys203-lec13}`Lecture 13`**, Tue Feb 27 | Brief review of the material so far; introduction to Helmholtz free energy F; introduction to enthalpy H | 2.4 (p 63–66; the book computes the multiplicity of the Einstein solid in the high temperature limit only); 1.6 (enthalpy); 5.1 (up to p 155) |
+| **{span #phys203-lec14}`Lecture 14`**, Thu Feb 29 | Enthalpy H and Gibbs free energy G; free energy as available work; chemical reactions and batteries (as applications) | None listed |
+| **{span #phys203-lec15}`Lecture 15`**, Tue Mar 5 | Thermodynamic identities; Maxwell relations; free energy wants to be minimized; pressure from free energy; chemical potential and diffusive equilibrium; thermodynamic identities with change in number of particles; Gibbs free energy and chemical potential | 5.1 (thermodynamic identities); 5.2; 3.5 (for chemical potential) |
+| **{span #phys203-lec16}`Lecture 16`**, Thu Mar 7 | Phase transitions and phase diagrams; phase transitions and Gibbs free energy; Clausius-Clapeyron relation | 5.3 (p 166–169, Clausius-Clapeyron) |
+| **{span #phys203-lec17}`Lecture 17`**, Tue Mar 12 | Example: boiling water; graphite and diamond; nucleation and boiling (optional); superheated and supercooled water (optional) | 5.3 (except for the van der Waals model). Videos: [triple point of water](https://www.youtube.com/watch?v=Juz9pVVsmQQ), [supercooled water](https://www.youtube.com/watch?v=Fot3m7kyLn4), [superheated water](https://www.youtube.com/watch?v=2SzUrjfvWPU), [triple point of nitrogen](https://www.youtube.com/watch?v=E5p2yooC5fY), [critical point of CO₂](https://www.youtube.com/watch?v=RmaJVxafesU) |
+| **{span #phys203-lec18}`Lecture 18`**, Thu Mar 14 | Vapour equation, vapour partial pressure and humidity, dew point; heat engines: the general set-up and theory; heat engines on a T-S diagram (not in the book) | 4.1, 4.2 |
+| **Lecture 19**, Tue Mar 19 | Heat engines on a T-S diagram (not in the book); refrigerators and the coefficient of performance (COP); real refrigerators and throttling (Joule-Thomson effect); COP of a real refrigerator; the steam engine | 4.3 (except for the steam engine); 4.4 |
+| **Lecture 20**, Thu Mar 21 | The steam engine; review of the canonical approach to statistical mechanics; Boltzmann factor and probabilities; partition function; spectrum, multiplicities; average energies | 4.3 (steam engine); 6.1; 6.2 (without paramagnetism or rotation of diatomic molecules); 6.5 |
+| **Lecture 21**, Tue Mar 26 | Partition function and (Helmholtz) free energy; average energy at fixed temperature (canonical ensemble), example: paramagnetism; partition function of composite systems (distinguishable particles); continuous random variables and the probability density; proof of the equipartition theorem (again) | 6.2 (without rotation of diatomic molecules); 6.3; 6.4 |
+| **Lecture 22**, Thu Mar 28 | Speed distribution for a particle in one dimension and in three dimensions (Maxwell speed distribution); partition functions of distinguishable vs indistinguishable particles; introduction to the ideal gas in the canonical ensemble | 6.6, 6.7 |
+| **Lecture 23**, Tue Apr 2 | Ideal gas in the canonical ensemble; partition function of a dilute composite system of N indistinguishable particles; the partition function and thermodynamics of the ideal gas; more on indistinguishable particles | 6.6, 6.7 (eqs. 6.75–6.79 give a fully quantum mechanical treatment of the ideal gas before taking the classical limit) |
+| **Lecture 24**, Thu Apr 4 | Bosons and fermions; the Gibbs factor and the grand partition function; the Fermi-Dirac and Bose-Einstein distributions | 7.1, 7.2; 7.4; 7.3 (selected) |
+| **Lecture 25**, Tue Apr 9 | Density of states; quantum gases (applications of the Fermi-Dirac and Bose-Einstein distributions); blackbody radiation | 7.4; 7.3 (selected) |
+| **Lecture 26**, Thu Apr 11 | Special topics (for fun): black holes | None listed |

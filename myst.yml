@@ -48,6 +48,7 @@ project:
       - file: appendix/practical_meteorology.md
       - file: appendix/atsc201_readings.md
       - file: appendix/atsc201_uncovered_chapters.md
+      - file: appendix/phys203_readings.md
         
       
 

@@ -9,13 +9,20 @@ All chapter links are PDFs. The [whole book](https://www.eoas.ubc.ca/books/Pract
 
 ## Chapters
 
-1. [Atmospheric Basics](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch01-atmos-v102b.pdf)
-2. [Solar & Infrared Radiation](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch02-radiation-v102b.pdf)
-3. [Thermodynamics](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch03-thermo-v102b.pdf)
-4. [Water Vapor](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch04-watervapor-v102b.pdf)
-5. [Atmospheric Stability](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch05-stability-v102b.pdf)
-6. [Clouds](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch06-clouds-v102b.pdf)
-7. [Precipitation Processes](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch07-precipitation-v102b.pdf)
+1. (stull-ch1)=
+   [Atmospheric Basics](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch01-atmos-v102b.pdf)
+2. (stull-ch2)=
+   [Solar & Infrared Radiation](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch02-radiation-v102b.pdf)
+3. (stull-ch3)=
+   [Thermodynamics](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch03-thermo-v102b.pdf)
+4. (stull-ch4)=
+   [Water Vapor](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch04-watervapor-v102b.pdf)
+5. (stull-ch5)=
+   [Atmospheric Stability](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch05-stability-v102b.pdf)
+6. (stull-ch6)=
+   [Clouds](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch06-clouds-v102b.pdf)
+7. (stull-ch7)=
+   [Precipitation Processes](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch07-precipitation-v102b.pdf)
 8. [Satellites & Radar](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch08-satellite_radar-v102b.pdf)
 9. [Weather Reports & Map Analysis](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch09-wxmaps-v102b.pdf)
 10. [Atmospheric Forces & Winds](https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch10-forces_winds-v102b.pdf)
