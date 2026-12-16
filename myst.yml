@@ -2,13 +2,15 @@
 version: 1
 project:
   id: C5C4899F-7F1D-4368-A91D-B99A6E3A1B72
-  title: Cloud modeling
+  title:  E440 cloud models
   description: E440 cloud modeling notes
   authors:
   - name: Philip Austin
     email: paustin@eoas.ubc.ca
   copyright: '2026'
   github: 'https://github.com/phaustin/e440_clouds'
+  numbering:
+    headings: true   # number ## sections 1, 1.1, ... (restarts on each page)
   exclude:
   - .jupyter_cache/*
   - _build
@@ -17,13 +19,36 @@ project:
   - '*.ipynb_checkpoints'
   toc:
   - file: pages/index.md
-    title: test title
-  - file: pages/adiabats.md
+  - title: Overview
+  - title: Thermo review
     children:
     - file: pages/internal_energy_notes.md
-      title: intro thermodynamics
-    - file: pages/conservation_laws.md
-    - file: pages/bulk_models.md
+  - title: Dry adiabatic ascent/descent
+    children:
+    - file: pages/adiabats.md
+  - title: Moist thermodynamics
+    children:
+      - file: pages/phase_change.md
+  - title: Moist adiabatic ascent/descent
+    children:
+      - file: pages/moist_processes.md
+  - title: Droplet growth
+    children:
+      - file: pages/kohler_equation.md
+      - file: pages/droplet_condensation.md
+  - title: Entrainment
+    children:
+      - file: pages/entrainment.md
+  - title: Ice
+    children:
+      - file: pages/ice.md
+  - title: Appendix
+    children:
+      - file: appendix/glossary.md
+      - file: appendix/practical_meteorology.md
+      - file: appendix/atsc201_readings.md
+      - file: appendix/atsc201_uncovered_chapters.md
+        
       
 
 site:

@@ -4,7 +4,7 @@ description = "e440 thermo nores"
 authors = [
   { name="Philip Austin", email="paustin@eoas.ubc.ca" },
 ]
-dependencies = ["mystmd>=1.14.0,<2"]
+dependencies = ["mystmd>1.14"]
 
 
 [tool.pixi.workspace]
