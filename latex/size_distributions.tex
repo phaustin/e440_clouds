@@ -1,0 +1,179 @@
+\documentclass[12pt]{article}
+\usepackage{geometry,fancyhdr,xr,hyperref,ifpdf,amsmath,rcs,shortcuts}
+\usepackage{lastpage,longtable,color,paunits,amsmath}
+\geometry{letterpaper,top=50pt,hmargin={20mm,20mm},headheight=15pt} 
+
+
+\pagestyle{fancy} 
+
+\RCS $Revision: 1.5 $
+\RCS $Date: 2002/01/09 03:50:54 $
+
+\fancypagestyle{first}{
+\lhead{}
+\chead{A405: Size distributions}
+\rhead{page~\thepage/\pageref{LastPage}}
+\lfoot{} 
+\cfoot{} 
+\rfoot{}
+}
+
+\ifpdf
+    \usepackage[pdftex]{graphicx} 
+    \usepackage{hyperref}
+    \pdfcompresslevel=0
+    \DeclareGraphicsExtensions{.pdf,.jpg,.mps,.png}
+\else
+    \usepackage{hyperref}
+    \usepackage[dvips]{graphicx}
+    \DeclareGraphicsRule{.eps.gz}{eps}{.eps.bb}{`gzip -d #1}
+    \DeclareGraphicsExtensions{.eps,.eps.gz}
+\fi
+\externaldocument[lec6,]{lec6}
+
+\begin{document}
+
+\pagestyle{first}
+
+Lohmann Figures 5.3 and Figure 5.4 show examples of \textit{aerosol size distributions}:
+
+\includegraphics[width=0.8\textwidth]{lohmann_fig_5_3.png}
+
+\includegraphics[width=0.9\textwidth]{lohmann_fig_5_4.png}
+
+
+Note the odd units, what does it mean to plot $dV/d\ln D$ ($\mu m^3 cm^{-3}$)?
+
+Start with the basic measure of the aerosol number distribution,n
+written $n(D)$, with typical units of ($\ccm\, \mum^{-1}$)
+(pronounced ``number per cubic centimeter per micron bin width''.
+Note that the diameter bins could be measured in cm, in which case the
+units would look like \un{cm^{-4}}, but would still be pronounced
+``number per cubic centimeter per centimeter bin width''.
+
+The key to making sense of any histogram is to focus on the product of
+the density times the bin width:
+
+\begin{equation}
+  \label{eq:prod}
+  n(D)dD
+\end{equation}
+This has units of \ccm, and is the number of aerosols per \cc with diameters
+ranging from $D$ to $D+dD$.
+
+Since aerosols span a diameter range of several orders of magnitude, it is
+usual to work with $\log D$ (I'll write $\log_{10} D=\log D$ and
+$\log_e D = \ln D$ below).  We can multiply and divide (\ref{eq:prod}) by $D$ to get
+
+\begin{equation}
+  \label{eq:prod2}
+  n(D)dD = D\,n(D) \frac{dD}{D} = D\,n(D) d\ln D
+\end{equation}
+Either way, this is still number of aerosols per \cc with diameters
+ranging from $D$ to $D+dD$ (or alternatively $\ln D$ to $\ln D + d\ln D$).
+
+You'll often see plots that  represent this a little differently, using
+the cumulative number distribution $N(D)$ (\ccm) defined as:
+
+\begin{equation}
+  \label{eq:cum}
+  N(D) = \int_D^\infty n(D^\prime) dD^\prime
+\end{equation}
+which is read as ``the number concentration of aerosols with diameters
+larger than $D$''.
+
+$N(D)$ and $n(D)$ are related by the one-dimensional version of Leibniz' rule:
+
+\begin{equation}
+  \label{eq:lieb1}
+  \frac{d}{dD} \int_D^\infty n(D^\prime) dD^\prime = -n(D)
+\end{equation}
+
+Equation (\ref{eq:lieb1}) is just a consequence of the fundamental theorem of calculus:
+
+\begin{equation}
+  \label{eq:fund}
+   \frac{d}{dD}\left [ \int_a^b f(D^\prime) dD^\prime \right ] = \frac{d}{dD}\left [ F(b) - F(a) \right ]
+\end{equation}
+and
+
+\begin{equation}
+  \label{eq:fund2}
+   \frac{dF(D)}{dD} =  f(D)
+\end{equation}
+along with the fact that $n(\infty)=0$ if there is a finite number of aerosols.
+
+
+Although we don't need it  here,  Leibniz' rule for the total differential of an integral 
+of a two-dimensional function is also a good thing to know:
+
+\begin{equation}
+  \label{eq:lieb}
+  \frac{d}{dx} \int_A^B f(x,t) dt = \int_A^B \frac{\partial f}{\partial x} dt + f(x,B) \frac{dB}{dx}
+      - f(x,A) \frac{dA}{dx}
+\end{equation}
+
+Given the above we can see that the Lohmann plot of $-dN/d\log D$ vs $d\log D$ still
+gives the same result as (\ref{eq:prod}):
+
+\begin{eqnarray}
+  \label{eq:same}
+  -\frac{dN}{d\log D} \times d\log D &=& -\ln 10 \frac{dN}{d\ln D} \times 
+      \frac{1}{\ln 10} d \ln D = - D \frac{dN}{d D} d \ln D \nonumber\\
+        & = & D n(D) \frac{dD}{D} = n(D) dD
+\end{eqnarray}
+
+Given that  $dD$, the width of the bin, is infinitesimally thin, we can
+consider the diameter to be constant in the bin, and find various moments
+for the size range $D \rightarrow D + dD$:
+
+Aerosol surface area per \cc:
+
+\begin{equation}
+  \label{eq:surface}
+dS=  4 \pi \left (\frac{D}{2} \right )^2 n(D) dD
+\end{equation}
+
+Aerosol volume per \cc:
+
+\begin{equation}
+  \label{eq:volume}
+dV  = \frac{4}{3} \pi \left (\frac{D}{2} \right )^3 n(D) dD
+\end{equation}
+
+Aerosol mass per \cc:
+
+\begin{equation}
+  \label{eq:mass}
+dM  = \rho_{aero} \frac{4}{3} \pi \left (\frac{D}{2} \right )^3 n(D) dD
+\end{equation}
+where $\rho_{aero}$ is the aerosol density.
+
+If we divide (\ref{eq:surface}), (\ref{eq:volume}) or (\ref{eq:mass})
+by the total number concentration $N(0)=N_0$ then we get the average
+surface area, volume or mass of an individual aerosol given the size distribution
+$n(D)$.  One particularly
+useful moment is the \textit{effective diameter} $D_{eff}$, defined as the average
+diameter weighted by the aerosol surface area:
+
+\begin{equation}
+  \label{eq:Deff}
+  D_{eff}= \frac{\int_0^\infty D \left [ 4\pi \left ( \frac{D}{2} \right )^2 n(D) \right ] dD}%
+              {\int_0^\infty  \left [ 4\pi \left ( \frac{D}{2} \right )^2 n(D) \right ] dD}
+       = \frac{\left < D^3 \right >}{\left < D^2 \right >}
+\end{equation}
+where:
+
+\begin{equation}
+  \label{eq:bracket}
+\left < x \right > = \int_0^\infty  x n(D) dD
+\end{equation}
+Because the total surface area per unit mass plays a large role in determining the reflectance
+of the aerosol size distribution, $D_{eff}$ is used frequently in studies of
+the radiative effect of aerosols on the planetary energy balance.
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
