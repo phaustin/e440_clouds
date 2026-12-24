@@ -42,6 +42,30 @@ project:
   - title: Ice
     children:
       - file: pages/ice.md
+  - title: Draft notes
+    children:
+      - file: latex/temperature_notes.md
+      - file: latex/first_law_notes.md
+      - file: latex/internal_energy_notes.md
+      - file: latex/entropy.md
+      - file: latex/hydro.md
+      - file: latex/carnot.md
+      - file: latex/buoyancy.md
+      - file: latex/virtual_temperature.md
+      - file: latex/thermo.md
+      - file: latex/maxwell.md
+      - file: latex/clausius.md
+      - file: latex/cape_notes.md
+      - file: latex/size_distributions.md
+      - file: latex/kohler_notes.md
+      - file: latex/kohler_stability.md
+      - file: latex/drop_grow.md
+      - file: latex/equil_super.md
+      - file: latex/taylor_mix.md
+      - file: latex/entrain.md
+      - file: latex/crystal_diffusion.md
+      - file: latex/wh_6_21_6_24.md
+      - file: latex/a405_final_questions.md
   - title: Appendix
     children:
       - file: appendix/glossary.md
