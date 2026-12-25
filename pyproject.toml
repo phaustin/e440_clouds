@@ -8,8 +8,8 @@ dependencies = ["mystmd>1.14"]
 
 
 [tool.pixi.workspace]
-# the local channel holds the packages that `pixi run package` builds in P3-microphysics
-channels = ["conda-forge", "file:///Users/phil/repos/climlab_dirs/P3-microphysics/output"]
+# eoas_ubc has the p3-microphysics packages
+channels = ["conda-forge", "https://conda.anaconda.org/eoas_ubc"]
 platforms = ["osx-arm64"]
 authors = ["Phil Austin <paustin@eos.ubc.ca>"]
 name = "e440"

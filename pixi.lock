@@ -9,13 +9,13 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
-    - url: file:///Users/phil/repos/climlab_dirs/P3-microphysics/output/
+    - url: https://conda.anaconda.org/eoas_ubc/
     indexes:
     - https://pypi.org/simple
     packages:
       osx-arm64:
-      - conda: /Users/phil/repos/climlab_dirs/P3-microphysics/output/osx-arm64/p3-microphysics-5.5.2-h1501858_1.conda
-      - conda: /Users/phil/repos/climlab_dirs/P3-microphysics/output/osx-arm64/p3-microphysics-python-5.5.2-py314hf192cd3_1.conda
+      - conda: https://conda.anaconda.org/eoas_ubc/osx-arm64/p3-microphysics-5.5.2-h1501858_1.conda
+      - conda: https://conda.anaconda.org/eoas_ubc/osx-arm64/p3-microphysics-python-5.5.2-py314hf192cd3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/anyio-4.16.0-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/appnope-1.0.0-pyhcf101f3_0.conda
@@ -359,7 +359,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/2d/6a/8a9ac7d5e2f7cf53c459bfef90ebc17a2f8cd54b665af96799d4c534840e/nodeenv-1.12.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/bd/3f/dd906deeee3c8058b2898bf7ee28184be93d36a2bd3a236054d60993b6e3/mystmd-1.15.0-py3-none-any.whl
 packages:
-- conda: /Users/phil/repos/climlab_dirs/P3-microphysics/output/osx-arm64/p3-microphysics-5.5.2-h1501858_1.conda
+- conda: https://conda.anaconda.org/eoas_ubc/osx-arm64/p3-microphysics-5.5.2-h1501858_1.conda
   subdir: osx-arm64
   sha256: 21ddf863c4522462c97adaa995ed6fbd2f071d22ccbf4b0980f7635f7719f5f6
   md5: 0efc51b32291550c73d1e022a470e332
@@ -368,12 +368,12 @@ packages:
   - libgfortran5 >=15.3.0
   - libgfortran
   - libgcc >=15
-  channel: file:///Users/phil/repos/climlab_dirs/P3-microphysics/output
+  channel: https://conda.anaconda.org/eoas_ubc/
   license: LicenseRef-None-Stated
   size: 12602976
   timestamp: 1798223789585
   indexed_timestamp: 1798223810195
-- conda: /Users/phil/repos/climlab_dirs/P3-microphysics/output/osx-arm64/p3-microphysics-python-5.5.2-py314hf192cd3_1.conda
+- conda: https://conda.anaconda.org/eoas_ubc/osx-arm64/p3-microphysics-python-5.5.2-py314hf192cd3_1.conda
   subdir: osx-arm64
   sha256: c5d93a3777217c33876945f19a000110b8e7804dde1d29d7f483e4945e583078
   md5: a26c76e3296917b1fc1141c0de92888c
@@ -386,7 +386,7 @@ packages:
   - __osx >=11.0
   - numpy >=1.25,<3
   - python_abi 3.14.* *_cp314
-  channel: file:///Users/phil/repos/climlab_dirs/P3-microphysics/output
+  channel: https://conda.anaconda.org/eoas_ubc/
   license: LicenseRef-None-Stated
   size: 1104250
   timestamp: 1798223789585
