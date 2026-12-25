@@ -1,1 +1,0 @@
-../../dotfiles/claude_session_handoff_2026-12-05.md

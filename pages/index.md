@@ -10,6 +10,12 @@ cloud formation and the differences between warm and cold clouds). She suggested
 
 Prerequisites:  
 
+- ATSC 201
+- MATH 215
+
+- Flow
+  - 
+
 Physics 203 or Chemistry 205 or Chemistry 304
 
 Stull Chapter 1: 

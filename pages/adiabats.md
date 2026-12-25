@@ -15,7 +15,7 @@ kernelspec:
 +++ {"slideshow": {"slide_type": "slide"}}
 
 (nb:radeq)=
-# Thermodynamics
+# Conservation laws in and updraft
 
 ## Definitions
 

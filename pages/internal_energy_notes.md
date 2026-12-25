@@ -12,7 +12,19 @@ kernelspec:
   name: python3
 ---
 
-# Thermodynamics review
+# Prerequisites
+
+Prerequisites:  
+
+- ATSC 201
+- MATH 215
+
+- Flow
+
+
+Physics 203 or Chemistry 205 or Chemistry 304
+
+Stull Chapter 1: 
 
 (sec-conservation)=
 ## Heat, work, energy and entropy
