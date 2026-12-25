@@ -58,7 +58,7 @@ plt.plot(times, wvel_out);
 
 ## Library functions from the week 10 koehler worksheet
 
-Move functions from - {ref}`assign6_koehler_solution` into the cloudlib library
+Move functions from the ATSC 405 assignment 6 Köhler solution into the cloudlib library
 
 - gen_utils.utils.helper_funs.find_centers
 - cloudlib.dropgrow.aerolib.lognormal

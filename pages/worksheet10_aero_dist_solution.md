@@ -394,7 +394,7 @@ $N(r) = \int_r^\infty n(r) dr$ is the number of aerosols with dry radii larger t
 
 ### CCNC answer
 
-#### Borrow code from {ref}`assign7_prob1`
+#### Borrow code from ATSC 405 assignment 7, problem 1
 
 $$
 SS=S^* - 1= \left ( \frac{4 a^3}{27b} \right )^{1/2}
@@ -445,6 +445,7 @@ SScrit[:3]
 Find the cumulative number distribution
 
 We need to caculate tne total number of aerosols of radius $r$ or larger:
+
 $$
 N(r) = \int_r^\infty n(r) dr
 $$(cumsum)
@@ -459,7 +460,7 @@ flip it back so that r increases with index
 ```{code-cell} ipython3
 ndist_flip = ndist_mid[::-1]
 dr_flip = dr[::-1]
-Nr_flip = np.cumsum(ndist_flip * dr)
+Nr_flip = np.cumsum(ndist_flip * dr_flip)
 Nr = Nr_flip[::-1]
 plt.plot(Nr);
 ```
