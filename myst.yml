@@ -50,6 +50,20 @@ project:
       - file: pages/worksheet11_dropgrow_solution.ipynb
       - file: pages/worksheet13_odeint_solution.ipynb
       - file: pages/worksheet14_reff_solution.ipynb
+  - title: Assignments
+    children:
+      - file: assignments/adiabatic_box_solution.ipynb
+      - file: assignments/hydrostatic_scaling_solution.ipynb
+      - file: assignments/tropical_clouds_profiles_solution.ipynb
+      - file: assignments/assign4_rootfind_solution.ipynb
+      - file: assignments/assignment4_paper_solution.ipynb
+      - file: assignments/thompkins_practice_answers.ipynb
+      - file: assignments/assign6_koehler.ipynb
+      - file: assignments/assign6_cape_solution.ipynb
+      - file: assignments/assignment6_koehler_solution.ipynb
+      - file: assignments/assignment7_aerosols_solution.ipynb
+      - file: assignments/assignment8_precipitation_solution.ipynb
+      - file: assignments/assignment9_cold_clouds.ipynb
   - title: Draft notes
     children:
       - file: latex/temperature_notes.md
