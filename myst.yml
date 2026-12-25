@@ -42,6 +42,14 @@ project:
   - title: Ice
     children:
       - file: pages/ice.md
+  - title: Worksheets
+    children:
+      - file: pages/worksheet6_gibbs_solution.ipynb
+      - file: pages/worksheet9_koehler_solution.ipynb
+      - file: pages/worksheet10_aero_dist_solution.ipynb
+      - file: pages/worksheet11_dropgrow_solution.ipynb
+      - file: pages/worksheet13_odeint_solution.ipynb
+      - file: pages/worksheet14_reff_solution.ipynb
   - title: Draft notes
     children:
       - file: latex/temperature_notes.md
