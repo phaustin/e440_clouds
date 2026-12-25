@@ -42,6 +42,12 @@ project:
   - title: Ice
     children:
       - file: pages/ice.md
+  - title: Ice processes
+    children:
+      - file: ice_processes/plot_kin1d_notebook.ipynb
+      - file: ice_processes/plot_kin1d_f2py_notebook.ipynb
+      - file: ice_processes/plot_initial_profile_notebook.ipynb
+      - file: ice_processes/plot_sounding_evolution_notebook.ipynb
   - title: Worksheets
     children:
       - file: pages/worksheet6_gibbs_solution.ipynb

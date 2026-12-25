@@ -14,6 +14,7 @@ Thumbs.db
 # the book lists these notebooks, so keep them with their saved plots
 !/pages/worksheet*.ipynb
 !/assignments/*.ipynb
+!/ice_processes/*.ipynb
 /pages/terms.jpg
 
 # 52 MB; the assignment page links to the download
