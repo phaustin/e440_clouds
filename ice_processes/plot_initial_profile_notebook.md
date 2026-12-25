@@ -15,8 +15,8 @@ kernelspec:
 # Initial profile of the kinematic driver
 
 :::{note}
-This page is a copy of a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
-Its instructions, file paths and the `p3_microphysics` package refer to that repository, so run it there and not from this book.
+This page is adapted from a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
+It also runs in this book's environment, which has the `p3_microphysics` package already, and keeps its files in `ice_processes/data`.
 :::
 
 Plots of the column that the kinematic driver starts from: the sounding of 00 UTC on 1 June 2008 at Norman, Oklahoma, interpolated to the model levels.
@@ -37,7 +37,7 @@ import pandas as pd
 ## Read the profile
 
 ```{code-cell} ipython3
-profile_path = "../initial_profile.parquet"
+profile_path = "data/initial_profile.parquet"
 
 profile = pd.read_parquet(profile_path)
 units = profile.attrs["units"]

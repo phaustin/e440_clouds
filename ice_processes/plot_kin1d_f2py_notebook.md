@@ -15,15 +15,13 @@ kernelspec:
 # P3 kinematic driver, run from Python
 
 :::{note}
-This page is a copy of a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
-Its instructions, file paths and the `p3_microphysics` package refer to that repository, so run it there and not from this book.
+This page is adapted from a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
+It also runs in this book's environment, which has the `p3_microphysics` package already, and keeps its files in `ice_processes/data`.
 :::
 
 The run and the figures of `plot_kin1d_notebook.md`, without `execld`, `out_p3.dat` or a zarr store:
 this notebook steps the kinematic driver itself, by calling the Fortran subroutines of `p3_microphysics/p3_kin1d.f90`.
-Install them first, from the root of the repository:
-
-    pixi run install
+In the P3-microphysics repository, install them first with `pixi run install`.
 
 The results are those of `execld`, but in full single precision instead of the four digits that it prints.
 The introduction to `plot_kin1d_notebook.md` lists how the figures differ from those of `plot_kin1d.py`.
@@ -95,7 +93,7 @@ Save the initial profile as a parquet file, one row for each model level, top fi
 The units are stored in the file too: `pd.read_parquet(profile_path).attrs["units"]` returns them.
 
 ```{code-cell} ipython3
-profile_path = "../initial_profile.parquet"
+profile_path = "data/initial_profile.parquet"
 
 profile = pd.DataFrame({
     "height": z,
@@ -184,7 +182,7 @@ As in `out_p3.zarr`, height is in m and the values are single precision; an exis
 
 ```{code-cell} ipython3
 save_every = 15    # minutes
-profiles_path = f"../profiles_{save_every}min.zarr"
+profiles_path = f"data/profiles_{save_every}min.zarr"
 
 ATTRIBUTES = {
     "t": ("K", "air temperature"),

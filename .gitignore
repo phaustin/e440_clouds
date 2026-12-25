@@ -15,6 +15,9 @@ Thumbs.db
 !/pages/worksheet*.ipynb
 !/assignments/*.ipynb
 !/ice_processes/*.ipynb
+# written by plot_kin1d_f2py_notebook
+/ice_processes/data/initial_profile.parquet
+/ice_processes/data/profiles_15min.zarr/
 /pages/terms.jpg
 
 # 52 MB; the assignment page links to the download

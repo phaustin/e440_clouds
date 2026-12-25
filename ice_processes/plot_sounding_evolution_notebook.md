@@ -15,8 +15,8 @@ kernelspec:
 # Evolution of the soundings during a run
 
 :::{note}
-This page is a copy of a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
-Its instructions, file paths and the `p3_microphysics` package refer to that repository, so run it there and not from this book.
+This page is adapted from a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
+It also runs in this book's environment, which has the `p3_microphysics` package already, and keeps its files in `ice_processes/data`.
 :::
 
 How the column of the kinematic driver changes with time: each panel shows one variable against height, with a line for every 15 minutes.
@@ -36,8 +36,8 @@ from matplotlib.lines import Line2D
 ## Read the profiles
 
 ```{code-cell} ipython3
-start = pd.read_parquet("../initial_profile.parquet")
-run = xr.open_zarr("../profiles_15min.zarr", consolidated=False).load()
+start = pd.read_parquet("data/initial_profile.parquet")
+run = xr.open_zarr("data/profiles_15min.zarr", consolidated=False).load()
 
 if not np.array_equal(start["height"], run.height):
     raise ValueError("the two files have different levels; run plot_kin1d_f2py_notebook.md again")

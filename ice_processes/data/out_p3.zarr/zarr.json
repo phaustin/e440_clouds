@@ -1,0 +1,8 @@
+{
+  "attributes": {
+    "title": "P3 kinematic driver output",
+    "source_file": "out_p3.dat"
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

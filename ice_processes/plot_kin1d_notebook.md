@@ -15,8 +15,8 @@ kernelspec:
 # P3 kinematic driver output
 
 :::{note}
-This page is a copy of a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
-Its instructions, file paths and the `p3_microphysics` package refer to that repository, so run it there and not from this book.
+This page is adapted from a notebook in the [P3-microphysics repository](https://github.com/phaustin/P3-microphysics/tree/f2py/kin1d/plots).
+It also runs in this book's environment, from a copy of the converted output in `ice_processes/data`. To make new output, follow the steps below in that repository.
 :::
 
 Time-height plots of one run of the kinematic driver, with the fields, contour levels and colours of `plot_kin1d.py`.
@@ -43,7 +43,7 @@ from matplotlib.lines import Line2D
 ## Read the run
 
 ```{code-cell} ipython3
-zarr_path = "../out_p3.zarr"
+zarr_path = "data/out_p3.zarr"
 run_title = "P3 kinematic driver"
 
 ds = xr.open_zarr(zarr_path, consolidated=False).load()
