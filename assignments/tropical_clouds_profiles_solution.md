@@ -39,7 +39,7 @@ from matplotlib import pyplot as plt
 # need to see the file in the current folder
 #
 the_file = Path() / "tropical_subset.nc"
-print(f"opening {the_file.resolve()}")
+print(f"opening {the_file}")
 the_ds = xr.open_dataset(the_file)
 ```
 

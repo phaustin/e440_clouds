@@ -39,7 +39,7 @@ import numpy as np
 from pathlib import Path
 current_dir = Path()
 sounding_dir = (current_dir / 'sounding_dir').absolute()
-print(f"{str(sounding_dir)=}")
+print(f"{sounding_dir.name=}")
 write = False
 if write:
     region = 'samer'
